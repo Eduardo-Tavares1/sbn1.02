@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Sabor na Brasa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="CSS/admin.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="admin-header">
+  <h1><span>🔥</span> Sabor na Brasa — Admin</h1>
+  <div class="header-actions" id="headerActions" style="display:none;">
+    <a href="index.html" class="btn btn-sm-outline" target="_blank">🌐 Ver site</a>
+    <button class="btn btn-danger-outline" onclick="logout()">Sair</button>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div style="max-width:400px; margin: 80px auto 0; padding: 0 24px;" id="login-wrap">
+  <div class="card">
+    <h2>🔐 Login</h2>
+    <label>Usuário</label>
+    <input type="text" id="user" placeholder="admin" autocomplete="username">
+    <label>Senha</label>
+    <input type="password" id="pass" placeholder="••••••" autocomplete="current-password">
+    <button class="btn btn-primary" style="width:100%; padding:12px;" onclick="login()">Entrar</button>
+    <p id="login-error" style="color:#e74c3c; font-size:0.85rem; text-align:center; margin-top:10px; min-height:1em;"></p>
+  </div>
+</div>
+
+<!-- PAINEL -->
+<div id="painel">
+  <div class="container">
+
+    <!-- COLUNA ESQUERDA -->
+    <div>
+
+      <!-- SEÇÕES -->
+      <div class="card">
+        <h2>📁 Seções do Cardápio <span class="count-badge" id="catBadge">0</span></h2>
+        <div id="catList"></div>
+        <div class="divider"></div>
+        <label style="margin-bottom:8px;">Nova Seção</label>
+        <div class="cat-add-row">
+          <input type="text" id="newEmoji" class="emoji-input" placeholder="🍖" maxlength="2">
+          <input type="text" id="newCatName" placeholder="Nome da seção">
+          <button class="btn btn-primary" onclick="adicionarCat()" style="white-space:nowrap; padding:9px 14px;">+ Criar</button>
+        </div>
+      </div>
+
+      <!-- NOVO PRODUTO -->
+      <div class="card">
+        <h2>➕ Novo Produto</h2>
+
+        <label>Nome *</label>
+        <input type="text" id="nome" placeholder="Ex: Picanha na Brasa">
+
+        <label>Descrição</label>
+        <textarea id="desc" placeholder="Uma descrição gostosa do prato..."></textarea>
+
+        <div class="form-row">
+          <div>
+            <label>Preço (R$) *</label>
+            <input type="number" id="preco" placeholder="49.90" step="0.01" min="0">
+          </div>
+          <div>
+            <label>Seção</label>
+            <select id="categoria"></select>
+          </div>
+        </div>
+
+        <label>URL da Imagem</label>
+        <input type="url" id="img" placeholder="https://...">
+        <img id="preview" alt="Preview">
+
+        <button class="btn btn-add" onclick="add()">+ Adicionar ao Cardápio</button>
+      </div>
+
+    </div>
+
+    <!-- COLUNA DIREITA: LISTA -->
+    <div class="card" style="margin-bottom:0;">
+      <h2>📋 Produtos Cadastrados <span class="count-badge" id="prodBadge">0</span></h2>
+      <div id="lista"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL EDITAR PRODUTO -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>✏️ Editar Produto</h3>
+      <button class="modal-close" onclick="closeModal('editModal')">✕</button>
+    </div>
+    <input type="hidden" id="editId">
+    <label>Nome *</label>
+    <input type="text" id="editNome">
+    <label>Descrição</label>
+    <textarea id="editDesc"></textarea>
+    <div class="form-row">
+      <div>
+        <label>Preço (R$) *</label>
+        <input type="number" id="editPreco" step="0.01" min="0">
+      </div>
+      <div>
+        <label>Seção</label>
+        <select id="editCategoria"></select>
+      </div>
+    </div>
+    <label>URL da Imagem</label>
+    <input type="url" id="editImg">
+    <img id="editPreview" alt="Preview">
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('editModal')">Cancelar</button>
+      <button class="btn-save" onclick="salvarEdicao()">💾 Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EDITAR SEÇÃO -->
+<div class="modal-overlay" id="editCatModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>✏️ Editar Seção</h3>
+      <button class="modal-close" onclick="closeModal('editCatModal')">✕</button>
+    </div>
+    <input type="hidden" id="editCatId">
+    <div class="form-row">
+      <div>
+        <label>Emoji</label>
+        <input type="text" id="editCatEmoji" class="emoji-input" maxlength="2" style="font-size:1.2rem; text-align:center;">
+      </div>
+      <div>
+        <label>Nome *</label>
+        <input type="text" id="editCatNome">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('editCatModal')">Cancelar</button>
+      <button class="btn-save" onclick="salvarEdicaoCat()">💾 Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="JS/admin.js"></script>
+</body>
+</html>
